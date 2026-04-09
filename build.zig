@@ -170,7 +170,8 @@ pub fn build(b: *std.Build) void {
         .name = "qjsc-host",
         .root_module = b.createModule(.{
             .target = b.graph.host,
-            .optimize = .Debug,
+            // https://github.com/allyourcodebase/quickjs/issues/1
+            .optimize = if (b.graph.host.result.os.tag == .windows) .ReleaseFast else .Debug,
         }),
     });
 
